@@ -5,6 +5,7 @@ import {
   Database,
   Server,
   GitBranch,
+  ExternalLink,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "../components/ui/avatar";
 import { Button } from "../components/ui/button";
@@ -201,36 +202,48 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {projects.map((project, index) => (
-            <Card
+            <a
               key={index}
-              className="border-0 shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block group"
               data-aos="zoom-in"
               data-aos-delay={index * 100}
             >
-              <div className="bg-gray-100 aspect-video overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="px-2 py-1 bg-muted text-foreground rounded text-xs font-medium"
-                    >
-                      {tech}
+              <Card className="border-0 shadow-lg overflow-hidden hover:shadow-xl transition-shadow h-full">
+                <div className="relative bg-gray-100 aspect-video overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                    <span className="text-white font-bold text-lg flex items-center gap-2">
+                      Visit <ExternalLink className="w-5 h-5" />
                     </span>
-                  ))}
+                  </div>
                 </div>
-              </CardContent>
-            </Card>
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-emerald-500 transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((tech, techIndex) => (
+                      <span
+                        key={techIndex}
+                        className="px-2 py-1 bg-muted text-foreground rounded text-xs font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </a>
           ))}
         </div>
         <div className="text-center" data-aos="fade-up">
@@ -240,7 +253,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-20">
+      <section className="container mx-auto px-4 py-20" id="contact">
         <div className="text-center mb-12" data-aos="fade-up">
           <h2 className="text-4xl font-bold mb-6">
             Let's Discuss Your <span className="text-emerald-500">Project</span>

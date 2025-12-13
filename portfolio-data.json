@@ -4,8 +4,8 @@
   "summary": "I build smooth, smart, and user-focused web applications—crafting logic, performance, and design into one experience",
   "email": "john@example.com",
   "socialLinks": [
-    { "platform": "github", "url": "#" },
-    { "platform": "linkedin", "url": "#" }
+    { "platform": "github", "url": "https://github.com/haminawaz/" },
+    { "platform": "linkedin", "url": "https://www.linkedin.com/in/hamidnawaz3/" }
   ],
   "skills": {
     "frontend": [
@@ -29,9 +29,9 @@
       { "name": "DynamoDB", "percentage": 80 }
     ],
     "devops": [
-      { "name": "Docker", "percentage": 80 },
+      { "name": "Docker", "percentage": 40 },
       { "name": "AWS", "percentage": 85 },
-      { "name": "GitHub Actions", "percentage": 90 }
+      { "name": "GitHub Actions", "percentage": 50 }
     ]
   },
   "experience": [
@@ -44,40 +44,46 @@
   ],
   "projects": [
     {
-      "title": "E-Commerce Platform",
-      "description": "Full-stack e-commerce solution with payment integration, inventory management, and admin dashboard.",
-      "technologies": ["Next.js", "Node.js", "PostgreSQL", "Stripe"],
-      "image": "/project1.png"
+      "title": "AI Story Builder",
+      "description": "AI Story Builder is a sophisticated full-stack web application that leverages the power of generative AI to revolutionize digital storytelling. Built with a modern architecture featuring Next.js, TypeScript, and Node.js, it integrates the OpenAI API to create dynamic, immersive narratives. The platform ensures a seamless user experience with secure Google OAuth authentication, robust payment processing via Stripe, and a responsive, high-performance interface.",
+      "technologies": ["Next.js", "TypeScript", "Node.js", "MongoDB", "Stripe", "OpenAI API", "Express.js", "Tailwind CSS"],
+      "link": "https://ai-story-builder-frontend.vercel.app/landing-page",
+      "image": "/ai-story-builder.png"
     },
     {
-      "title": "Real-Time Chat Application",
-      "description": "WebSocket-based chat application with file sharing and user authentication.",
-      "technologies": ["React", "Socket.io", "MongoDB", "Express"],
-      "image": "/project2.png"
+      "title": "Educational Assessment Platform",
+      "description": "Professional Project Summary: Developed a comprehensive Educational Assessment Platform utilizing a modern full-stack architecture with Next.js 15, React 19, and Node.js. Engineered a scalable backend API with Express and MongoDB, integrating industrial-strength features such as AWS S3 for media asset management and Stripe for handling secure, tiered subscription payments. Designed and implemented a polished, responsive frontend interface using Tailwind CSS and Ant Design, featuring an interactive quiz simulator, dynamic user progression systems, and role-based access control. This project demonstrates end-to-end expertise in building performant, production-ready web applications with complex state management and seamless third-party integrations.",
+      "technologies": ["Next.js", "Tailwind CSS", "Cascading Style Sheets (CSS)", "Node.js", "Express.js", "MongoDB", "JSON Web Token (JWT)", "bcrypt", "Mongoose ODM", "Amazon S3", "Stripe", "Nodemailer", "Mailgun"],
+      "link": "https://educational-assessment-platform.vercel.app/landing-page",
+      "image": "/acces-sec.png"
     },
     {
-      "title": "Project Management Tool",
-      "description": "Collaborative project management platform with task tracking and team collaboration features.",
-      "technologies": ["Vue.js", "Django", "PostgreSQL", "Docker"],
-      "image": "/project3.png"
+      "title": "HomeBuzz",
+      "description": "HomeBuzz is a fully responsive, production-ready e-commerce platform designed for home improvement retailers, featuring an intuitive user interface for browsing and purchasing furniture, tools, building supplies, and home decor products. Developed using Next.js 15 with App Router, React 19, TypeScript, and Tailwind CSS, the application leverages modern web technologies to deliver exceptional performance, SEO optimization, and seamless user experience across all devices. The platform includes dynamic product showcases, interactive promotional sliders, tutorial sections, and a comprehensive navigation system, all built with scalability and maintainability in mind.",
+      "technologies": ["Next.js", "TypeScript", "React.js", "Tailwind CSS"],
+      "link": "https://homebuzz-omega.vercel.app/",
+      "image": "/home-buzz.png"
     },
     {
-      "title": "Analytics Dashboard",
-      "description": "Data visualization dashboard with real-time metrics and reporting capabilities.",
-      "technologies": ["React", "Python", "Redis", "Chart.js"],
-      "image": "/project4.png"
+      "title": "Keystone Capital",
+      "description": "Developed a modern, responsive corporate website for Keystone Capital, a private equity firm, utilizing Next.js 15, TypeScript, and Tailwind CSS. Implemented an interactive user experience featuring animated statistics counters, a dynamic testimonial carousel with keyboard navigation, and scroll-triggered animations across multiple sections, including hero, pillars, values, and testimonials. Built a fully responsive design that adapts seamlessly across mobile, tablet, and desktop viewports, ensuring optimal performance and user engagement through optimized image loading, intersection observer hooks, and modern React patterns.",
+      "technologies": ["Next.js", "TypeScript", "AOS", "Tailwind CSS", "React.js"],
+      "link": "https://keystone-capital.vercel.app/",
+      "image": "/keystone-capital.png"
     },
     {
-      "title": "API Gateway Service",
-      "description": "Microservices API gateway with rate limiting, authentication, and request routing.",
-      "technologies": ["Node.js", "Docker", "Kubernetes", "Redis"],
-      "image": "/project5.png"
+      "title": "Almar",
+      "description": "Developed a high-performance, responsive landing page for ALMAR, an autonomous systems pioneer, using Next.js 14, React, and Tailwind CSS. Engineered a modern UI architecture with consistent design tokens and reusable components (Shadcn UI), featuring interactive sections for Air, Land, and Sea defense solutions. Optimized for core web vitals and SEO, demonstrating proficiency in building scalable frontend applications with a focus on user experience and clean code practices.",
+      "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "React.js"],
+      "link": "https://almar-systems.vercel.app/",
+      "image": "/almar.png"
     },
     {
-      "title": "Mobile-First PWA",
-      "description": "Progressive web application with offline support and push notifications.",
-      "technologies": ["Next.js", "Service Workers", "IndexedDB"],
-      "image": "/project6.png"
+      "title": "One Signature Developments",
+      "description": "Developed and deployed a modern, responsive corporate website for One Signature Developments, a real estate development company specializing in build-to-rent (BTR) townhomes and community development. Built using Next.js 13 with TypeScript, the application features a fully responsive design with smooth scroll animations, an integrated Calendly scheduling system for investor consultations, and a comprehensive showcase of featured projects with investment highlights. Implemented server-side rendering and static site generation for optimal performance, utilized Tailwind CSS and Bootstrap for responsive UI components, and integrated the AOS (Animate On Scroll) library for enhanced user experience. The website effectively communicates the company's brand identity, showcases their portfolio across multiple states (SC, NC, VA, IN), and provides seamless contact and scheduling functionality for potential investors and clients.",
+      "technologies": ["Next.js", "TypeScript", "AOS", "React.js", "Tailwind CSS", "Calendly"],
+      "link": "https://one-signature-development.vercel.app/",
+      "image": "/one-signature-development.png"
     }
   ]
 }

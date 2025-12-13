@@ -82,6 +82,12 @@ export default function Navbar() {
           <Button
             variant="outline"
             className="h-auto px-6 py-2 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-colors"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .querySelector("#contact")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
           >
             Contact us
           </Button>
