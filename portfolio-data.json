@@ -54,7 +54,7 @@
       "title": "Educational Assessment Platform",
       "description": "Professional Project Summary: Developed a comprehensive Educational Assessment Platform utilizing a modern full-stack architecture with Next.js 15, React 19, and Node.js. Engineered a scalable backend API with Express and MongoDB, integrating industrial-strength features such as AWS S3 for media asset management and Stripe for handling secure, tiered subscription payments. Designed and implemented a polished, responsive frontend interface using Tailwind CSS and Ant Design, featuring an interactive quiz simulator, dynamic user progression systems, and role-based access control. This project demonstrates end-to-end expertise in building performant, production-ready web applications with complex state management and seamless third-party integrations.",
       "technologies": ["Next.js", "Tailwind CSS", "Cascading Style Sheets (CSS)", "Node.js", "Express.js", "MongoDB", "JSON Web Token (JWT)", "bcrypt", "Mongoose ODM", "Amazon S3", "Stripe", "Nodemailer", "Mailgun"],
-      "link": "https://educational-assessment-platform.vercel.app/landing-page",
+      "link": "https://access-sec.vercel.app/", 
       "image": "/acces-sec.png"
     },
     {

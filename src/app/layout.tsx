@@ -6,6 +6,17 @@ export const metadata: Metadata = {
   title: "Hamid Nawaz",
   description:
     "Professional full-stack developer portfolio showcasing projects and expertise",
+  metadataBase: new URL("https://hamid-nawaz.vercel.app/"),
+  robots: "index, follow",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://hamid-nawaz.vercel.app/",
+    siteName: "Hamid Nawaz Portfolio",
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({

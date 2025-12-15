@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   LinkedinIcon,
   GithubIcon,
@@ -7,7 +8,6 @@ import {
   GitBranch,
   ExternalLink,
 } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../components/ui/avatar";
 import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
 import { Input } from "../components/ui/input";
@@ -20,6 +20,46 @@ import ExperienceCard from "../components/ExperienceCard";
 const iconMap: Record<string, any> = {
   github: GithubIcon,
   linkedin: LinkedinIcon,
+};
+
+export const metadata: Metadata = {
+  title: `${portfolioData.name} - ${portfolioData.title} Portfolio`,
+  description: portfolioData.summary,
+  authors: [{ name: portfolioData.name }],
+  keywords: [
+    "Full-Stack Developer",
+    "Next.js Developer",
+    "React Developer",
+    "Node.js Developer",
+    "TypeScript",
+    "Web Development",
+    "Portfolio",
+    portfolioData.name,
+  ],
+  openGraph: {
+    title: `${portfolioData.name} - ${portfolioData.title}`,
+    description: portfolioData.summary,
+    type: "website",
+    url: "https://hamid-nawaz.vercel.app/",
+    siteName: portfolioData.name,
+    images: [
+      {
+        url: "/profile-photo.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${portfolioData.name} Full-Stack Developer Portfolio`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${portfolioData.name} - ${portfolioData.title}`,
+    description: portfolioData.summary,
+    images: ["/profile-photo.jpg"],
+    creator: "@yourtwitterhandle",
+  },
+  robots: "index, follow",
+  viewport: "width=device-width, initial-scale=1",
 };
 
 export default function Home() {
