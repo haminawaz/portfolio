@@ -119,9 +119,9 @@ export default function Hero({ name, title, socialLinks, stats, currentRole }: H
           <AnimatedContent trigger="mount" delay={0.65} distance={20}>
             <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-slate-200/80 pt-8">
               {stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col-reverse gap-1.5">
-                  <dt className="text-sm leading-snug text-muted-foreground">{stat.label}</dt>
-                  <dd className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+                <div key={stat.label} className="flex flex-col gap-1.5">
+                  <dt className="order-2 text-sm leading-snug text-muted-foreground">{stat.label}</dt>
+                  <dd className="order-1 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
                     <CountUp to={stat.value} suffix={stat.suffix} duration={1.6} delay={0.7} />
                   </dd>
                 </div>
