@@ -1,5 +1,5 @@
-import { Card, CardContent } from "./ui/card";
 import { Briefcase, Calendar } from "lucide-react";
+import Surface from "./Surface";
 
 interface ExperienceCardProps {
   title: string;
@@ -15,30 +15,27 @@ export default function ExperienceCard({
   description,
 }: ExperienceCardProps) {
   return (
-    <Card className="group border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-card backdrop-blur-sm relative overflow-hidden py-5">
-      <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-emerald-500 to-emerald-600 transform scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top"></div>
-      <CardContent className="p-6 pl-8">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 flex-shrink-0 mt-1">
-              <Briefcase className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-foreground group-hover:text-emerald-600 transition-colors">
-                {title}
-              </h3>
-              <p className="text-emerald-600 font-medium flex items-center gap-2 mt-1">
-                {company}
-              </p>
-            </div>
-          </div>
-          <span className="text-sm text-muted-foreground font-medium flex items-center gap-1.5 bg-muted px-3 py-1.5 rounded-full">
-            <Calendar className="w-3.5 h-3.5" />
-            {period}
+    <Surface className="group p-7 md:p-9">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex items-start gap-4">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 ring-1 ring-inset ring-emerald-500/15 transition-colors duration-300 group-hover:bg-emerald-500 group-hover:text-white">
+            <Briefcase className="h-5 w-5" />
           </span>
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight text-foreground md:text-2xl">
+              {title}
+            </h3>
+            <p className="mt-1 font-medium text-emerald-600">{company}</p>
+          </div>
         </div>
-        <p className="text-muted-foreground leading-relaxed">{description}</p>
-      </CardContent>
-    </Card>
+        <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs text-muted-foreground">
+          <Calendar className="h-3.5 w-3.5" />
+          {period}
+        </span>
+      </div>
+      <p className="mt-6 max-w-[65ch] leading-relaxed text-muted-foreground">
+        {description}
+      </p>
+    </Surface>
   );
 }

@@ -75,19 +75,46 @@
     @apply border-border;
   }
 
-  html,
-  body {
-    scroll-behavior: smooth !important;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    width: 100vw;
-    overflow: scroll;
+    @apply bg-background text-foreground font-sans antialiased;
     overflow-x: hidden;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
 
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-emerald-500/20 text-foreground;
+  }
+
+  /* Sections sit under a fixed header; keep anchor jumps clear of it. */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer utilities {
+  /* Fades an element's edges so background effects blend into the page. */
+  .mask-fade-radial {
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 40%, transparent 100%);
   }
 }
