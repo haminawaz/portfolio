@@ -83,10 +83,10 @@ export default function Navbar() {
         <a
           href="#hero"
           onClick={(event) => scrollToSection(event, "#hero")}
-          className="flex items-center gap-2.5 justify-self-start rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4"
+          aria-label="Back to top"
+          className="flex items-center justify-self-start rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4"
         >
-          <BrandMark />
-          <span className="text-lg font-bold tracking-tight">Developer</span>
+          <BrandMark className="h-10 lg:h-12" />
         </a>
 
         <PillNav
@@ -121,12 +121,14 @@ export default function Navbar() {
         <PillNav
           {...PILL_NAV_STYLE}
           size="sm"
-          logo={<BrandMark className="h-full w-full rounded-md text-[13px] shadow-none" />}
+          logo="/logo.svg"
+          logoBare
           logoAlt="Back to top"
           logoHref="#hero"
           items={MOBILE_ITEMS}
           activeHref={activeHref}
           collapse="always"
+          panelWidth={200}
           onItemClick={(item, _index, event) => scrollToSection(event, item.href)}
         />
       </div>

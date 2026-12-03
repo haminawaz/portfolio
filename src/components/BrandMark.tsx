@@ -1,16 +1,15 @@
 import { cn } from "@/lib/utils";
 
-/** The "D" logo tile used in the navbar, footer and favicon. */
+/** The site logo (public/logo.svg), used in the navbar and footer. The favicon is the same mark. */
 export default function BrandMark({ className }: { className?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "grid h-8 w-8 place-items-center rounded-lg bg-emerald-500 text-lg font-bold leading-none text-white shadow-brand",
-        className,
-      )}
-    >
-      D
-    </span>
+    <img
+      src="/logo.svg"
+      alt=""
+      width={48}
+      height={32}
+      draggable={false}
+      className={cn("block h-8 w-auto", className)}
+    />
   );
 }

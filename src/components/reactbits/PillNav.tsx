@@ -25,6 +25,8 @@ export interface PillNavProps {
   logo?: string | ReactNode;
   logoAlt?: string;
   logoHref?: string;
+  /** Show the logo on its own, without the round glass pill behind it. */
+  logoBare?: boolean;
   items?: PillNavItem[];
   activeHref?: string;
   defaultActiveIndex?: number;
@@ -45,6 +47,8 @@ export interface PillNavProps {
   stretch?: number;
   intro?: boolean;
   collapse?: 'auto' | 'always' | 'never';
+  /** Width of the collapsed dropdown, pinned under the menu button. Full nav width when unset. */
+  panelWidth?: number | string;
   onMenuToggle?: (open: boolean) => void;
   ariaLabel?: string;
   className?: string;
@@ -152,6 +156,10 @@ const LOGO_LINK =
   'absolute inset-0 grid place-items-center rounded-[inherit] text-[var(--pn-strong)] no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pn-ring)]';
 const MARK =
   'grid h-[var(--pn-mark)] w-[var(--pn-mark)] place-items-center [&_img]:block [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:block [&_svg]:h-full [&_svg]:w-full';
+const LOGO_BARE = 'relative z-[2] inline-flex h-[var(--pn-h)] flex-none items-center rounded-lg';
+const LOGO_LINK_BARE =
+  'flex h-full items-center rounded-[inherit] no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pn-ring)]';
+const MARK_BARE = 'block h-full [&_img]:block [&_img]:h-full [&_img]:w-auto [&_svg]:block [&_svg]:h-full [&_svg]:w-auto';
 const BAR =
   'relative z-[1] box-border flex h-[var(--pn-h)] min-w-0 items-center rounded-full p-[var(--pn-pad)] group-data-[layout=joined]/nav:h-[var(--pn-inner)] group-data-[layout=joined]/nav:p-0';
 const TRACK = 'relative h-full';
@@ -225,6 +233,7 @@ const PillNav = ({
   logo,
   logoAlt = 'Logo',
   logoHref = '#',
+  logoBare = false,
   items = DEFAULT_ITEMS,
   activeHref,
   defaultActiveIndex = 0,
@@ -245,6 +254,7 @@ const PillNav = ({
   stretch = 0.5,
   intro = true,
   collapse = 'auto',
+  panelWidth,
   onMenuToggle,
   ariaLabel = 'Main',
   className = '',
@@ -822,13 +832,21 @@ const PillNav = ({
       aria-label={ariaLabel}
     >
       {logo && (
-        <span ref={logoRef} className={[LOGO, joined ? '' : SURFACE].filter(Boolean).join(' ')}>
-          <LinkComponent href={logoHref} className={LOGO_LINK} aria-label={logoAlt} onPointerEnter={spin}>
-            <span ref={markRef} className={MARK}>
+        <span
+          ref={logoRef}
+          className={logoBare ? LOGO_BARE : [LOGO, joined ? '' : SURFACE].filter(Boolean).join(' ')}
+        >
+          <LinkComponent
+            href={logoHref}
+            className={logoBare ? LOGO_LINK_BARE : LOGO_LINK}
+            aria-label={logoAlt}
+            onPointerEnter={spin}
+          >
+            <span ref={markRef} className={logoBare ? MARK_BARE : MARK}>
               {typeof logo === 'string' ? <img src={logo} alt="" draggable={false} /> : logo}
             </span>
           </LinkComponent>
-          {!joined && <span className={RIM} />}
+          {!joined && !logoBare && <span className={RIM} />}
         </span>
       )}
 
@@ -905,7 +923,12 @@ const PillNav = ({
       )}
 
       {collapsed && panelShown && (
-        <div ref={panelRef} id={panelId} className={[PANEL, SURFACE].join(' ')}>
+        <div
+          ref={panelRef}
+          id={panelId}
+          className={[PANEL, SURFACE].join(' ')}
+          style={panelWidth !== undefined ? { left: 'auto', width: panelWidth } : undefined}
+        >
           <ul className={MENU}>
             {items.map((item, index) => (
               <li key={`${item.label}-${index}`}>

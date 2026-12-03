@@ -7,7 +7,7 @@ export default function Footer({ name, socialLinks }: { name: string; socialLink
     <footer className="border-t border-slate-200/80">
       <div className="container flex flex-col items-center justify-between gap-6 py-10 md:flex-row">
         <div className="flex items-center gap-3">
-          <BrandMark className="h-7 w-7 text-base shadow-none" />
+          <BrandMark className="h-7" />
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} {name}. All Rights Reserved.
           </p>
